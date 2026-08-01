@@ -11,6 +11,28 @@
 - 当前分支：`main`
 - 最后活动：2026-07-31
 
+## 仓库速览（自动提取，供冷启动）
+
+
+
+
+
+
+> 以下内容由 `agents-enrich-handoff.py` 从**本仓库文件**自动提取，只含事实，不含推测。
+> 「当前目标 / 下一步」仍需人工填写——脚本无法知道你这轮要做什么。
+
+### 这是什么
+
+[MCP (Model Context Protocol)](https://modelcontextprotocol.io) server for [PulseAgent](https://pulseagent.io) — the AI digital workforce platform. Lets you manage agents, CRM contacts, sales pipelines, and SDR trials directly from Claude Code, Cursor, or Codex.
+
+（package.json 描述：MCP server for PulseAgent — AI digital workforce platform）
+
+### 目录与文件构成
+
+顶层：`AGENTS.md`、`CHANGELOG.md`、`CLAUDE.md`、`GEMINI.md`、`LICENSE`、`README.md`、`cliff.toml`、`docs/`、`pyproject.toml`、`src/`
+
+主要文件类型：`.md` × 10、`.toml` × 2、`.py` × 2
+
 ## 如何验证（基线，动手前先跑一次）
 
 - ⚠️ **本仓库尚无自动化验证命令。** 首个接手的 agent 必须补上，或在此显式写明手工冒烟步骤。
