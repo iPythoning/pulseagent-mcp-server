@@ -5,7 +5,7 @@
 
 ## 项目速览
 
-- 路径：`./01-paibao-pulseagent/pulseagent-mcp-server`
+- 路径：`~/_projects_by_logic/01-paibao-pulseagent/pulseagent-mcp-server`
 - 技术栈：Python
 - 远程：https://github.com/iPythoning/pulseagent-mcp-server.git
 - 当前分支：`main`
