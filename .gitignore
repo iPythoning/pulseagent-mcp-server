@@ -8,3 +8,6 @@ build/
 *.egg
 .mypy_cache/
 .ruff_cache/
+
+# 内部战略文档 — 勿提交公开 repo（含服务器/后端架构/FDE 细节）
+docs/internal/
