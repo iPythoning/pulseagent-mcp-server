@@ -24,7 +24,8 @@
 
 ## 验证命令（共同基线）
 
-- ⚠️ **本仓库尚无自动化验证命令。** 首个接手的 agent 必须补上，或在此显式写明手工冒烟步骤。
+- 安装：`python -m pip install -e .`
+- CLI/MCP 定向验证（与 PR 门禁一致）：`python -m unittest discover -s tests -v`
 
 如命令变更，必须同步更新本节——这是所有 agent 的共同基线。
 
