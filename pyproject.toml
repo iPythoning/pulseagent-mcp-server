@@ -4,11 +4,11 @@ build-backend = "hatchling.build"
 
 [project]
 name = "pulseagent-mcp-server"
-version = "0.1.0"
-description = "MCP server for PulseAgent — AI digital workforce platform"
+version = "0.2.0"
+description = "PulseAgent CLI and MCP tools for evidence-linked CRM briefs"
 readme = "README.md"
 license = "MIT"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 authors = [{ name = "PulseAgent", email = "dev@pulseagent.io" }]
 keywords = ["mcp", "pulseagent", "ai-agents", "crm"]
 classifiers = [
@@ -18,9 +18,16 @@ classifiers = [
     "Programming Language :: Python :: 3",
 ]
 dependencies = [
-    "mcp>=1.0.0",
-    "httpx>=0.27.0",
+    "mcp==2.3.0",
+    "httpx>=0.28.1,<0.29",
 ]
 
 [project.scripts]
 pulseagent-mcp-server = "pulseagent_mcp.server:main"
+pulseagent = "pulseagent_mcp.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pulseagent_mcp"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"skills/pulseagent-crm-brief/SKILL.md" = "pulseagent_mcp/skills/pulseagent-crm-brief/SKILL.md"

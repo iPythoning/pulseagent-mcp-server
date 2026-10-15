@@ -3,6 +3,14 @@
 > 任何 agent 开始工作前**必读**，结束工作前**必更新**。
 > 本文件是当前任务状态的唯一权威来源；历史决策看 docs/adr/，历史变更看 git log。
 
+
+## 当前接管索引（2026-10-15）
+- 已批准：外部智能体服务试点；本仓负责 CLI、MCP 与可安装 Skill，服务端在 PulseAgent 仓的 `feat/external-agent-service`。
+- 已实现：0.2.0 专用 pa_live_ 服务鉴权客户端、持久客户简报与查询、幂等重试；旧 JWT/聊天/试用工具迁移见 README。
+- 验证：`python -m unittest discover -s tests -v` 9/9 通过；含官方 MCP 2.3.0 stdio 与 CLI 真实子进程；wheel 干净安装和内置 Skill 通过，skill-lint 零警告。
+- 发布：PR #1；首轮 CI 在 Debian Python 安装与 Gitleaks 固定临时目录失败（未执行测试），已改便携 uv + 隔离 CLI 扫描，待重跑；未宣称 PyPI 发布或生产业务成功。
+- 下一步：合并门禁、公开源码安装、真实服务端联调与生产验收；跨仓总览以 PulseAgent 原 HANDOFF 为准。
+
 ## 项目速览
 
 - 路径：`~/_projects_by_logic/01-paibao-pulseagent/pulseagent-mcp-server`
