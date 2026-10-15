@@ -2,6 +2,8 @@
 
 CLI, MCP tools, and an installable Agent Skill for creating **source-linked customer briefs from existing PulseAgent CRM records and saved research**. A2A clients can call the same hosted service through its Agent Card.
 
+**Rollout status:** client version 0.2 is available from this repository; the hosted service rollout is still pending. The GitHub release remains a draft until the production service is verified. Installation alone does not yet provide production access.
+
 The service saves a retrievable brief. It does not find new leads, fetch fresh research, change CRM contacts, or send outreach. No matching records returns an empty result with an explicit limitation.
 
 ## Install

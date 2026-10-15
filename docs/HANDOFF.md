@@ -5,11 +5,12 @@
 
 
 ## 当前接管索引（2026-10-15）
-- 已批准：外部智能体服务试点；本仓负责 CLI、MCP 与可安装 Skill，服务端在 PulseAgent 仓的 `feat/external-agent-service`。
-- 已实现：0.2.0 专用 pa_live_ 服务鉴权客户端、持久客户简报与查询、幂等重试；旧 JWT/聊天/试用工具迁移见 README。
-- 验证：`python -m unittest discover -s tests -v` 9/9 通过；含官方 MCP 2.3.0 stdio 与 CLI 真实子进程；wheel 干净安装和内置 Skill 通过，skill-lint 零警告。
-- 发布：PR #1；首轮 CI 在 Debian Python 安装与 Gitleaks 固定临时目录失败（未执行测试），已改便携 uv + 隔离 CLI 扫描，待重跑；未宣称 PyPI 发布或生产业务成功。
-- 下一步：合并门禁、公开源码安装、真实服务端联调与生产验收；跨仓总览以 PulseAgent 原 HANDOFF 为准。
+- 已批准：外部智能体服务试点；本仓负责 CLI、MCP 与可安装 Skill，服务端 [PulseAgent PR #722](https://github.com/iPythoning/PulseAgent/pull/722)。跨仓总览与后续生产接续以 PulseAgent 原 HANDOFF 为准。
+- 已合并：本仓 [PR #1](https://github.com/iPythoning/pulseagent-mcp-server/pull/1)，main `0384b6cac12f9d264a53e5af7191ea4d0b6c2146`；0.2.0 专用服务鉴权、持久客户简报、幂等重试与迁移说明已交付。
+- 验证：9/9 unittest（含官方 MCP 2.3.0 stdio/CLI 子进程）；wheel 干净安装、合并 SHA 的公开 Git 安装、内置 Skill、skill-lint 通过；CI run 38793647171 全绿，Debian Python/Gitleaks 临时目录冲突已修复。
+- 发布：`v0.2.0` GitHub release 保持 draft，target `0384b6ca`，已上传 wheel，SHA256 `dea2d71663d9421cda8be249030e75bc64b52576da08d06da7d6a9d8624beeb3`；未发布 PyPI。README 明示服务端尚未上线，不能将安装成功当生产业务成功。
+- 阻碍：主服务 docs 上传被 GitHub 账户 artifact quota 拦住；其余主 PR 检查通过。125 私有仓 artifacts 全 0，无安全清理目标，待账户 Billing 核实；未绕过门禁。真实账户验收另待用户在已移交的 TaskSpace 16 登录。
+- 下一步：主服务按原 HANDOFF 完成 CI/CD 与生产公开入口回验后发布此 draft，并验证公开下载 SHA256；当前本仓工作树 `/Users/clarkfan/_worktrees/pulseagent-service-clients` / `docs/agent-service-release` 只更新发布状态，原 canonical main 的既有 staged CHANGELOG 与本地提交未动。
 
 ## 项目速览
 
