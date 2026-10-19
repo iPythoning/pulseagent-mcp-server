@@ -6,7 +6,8 @@
 ## 项目速览
 
 - 技术栈：Python
-- 远程：https://github.com/iPythoning/pulseagent-mcp-server.git
+- 远程：`gitserver` = `pulse:/srv/git/pulseagent-mcp-server.git`（真源；不依赖任何托管平台）
+- 发版：`scl ship`（门禁 `deploy/gate.sh full`，gitleaks + xserver 上安装/导入检查）；pulse pre-receive 跑 `deploy/gate.sh quick`。本仓无部署。
 
 （项目职责与架构说明待补充）
 
@@ -24,7 +25,7 @@
 
 ## 验证命令（共同基线）
 
-- ⚠️ **本仓库尚无自动化验证命令。** 首个接手的 agent 必须补上，或在此显式写明手工冒烟步骤。
+- `bash deploy/gate.sh quick`（秒级）/ `bash deploy/gate.sh full`（发版门禁，需已提交）
 
 如命令变更，必须同步更新本节——这是所有 agent 的共同基线。
 

@@ -3,11 +3,16 @@
 > 任何 agent 开始工作前**必读**，结束工作前**必更新**。
 > 本文件是当前任务状态的唯一权威来源；历史决策看 docs/adr/，历史变更看 git log。
 
+## 2026-10-19 · 发版改走 scl ship → pulse:/srv/git（GitHub 永久弃用）
+
+- 删 `.github/workflows/pr-check.yml`，改为 `deploy/gate.sh quick|full`（full = gitleaks + xserver python:3.12 `pip install -e .` + import）；`scionlite.gate` / pulse `gate.cmd` 已配。本仓无部署。
+- 下一步：补真正的测试后加进 gate full。
+
 ## 项目速览
 
 - 路径：`~/_projects_by_logic/pulseagent-mcp-server`
 - 技术栈：Python
-- 远程：https://github.com/iPythoning/pulseagent-mcp-server.git
+- 远程：`gitserver` = `pulse:/srv/git/pulseagent-mcp-server.git`
 - 当前分支：`main`
 - 最后活动：2026-07-31
 
