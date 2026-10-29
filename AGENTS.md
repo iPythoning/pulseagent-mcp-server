@@ -6,8 +6,8 @@
 ## 项目速览
 
 - 技术栈：Python
-- 远程：`gitserver` = `pulse:/srv/git/pulseagent-mcp-server.git`（真源；不依赖任何托管平台）
-- 发版：`scl ship`（门禁 `deploy/gate.sh full`，gitleaks + xserver 上安装/导入检查）；pulse pre-receive 跑 `deploy/gate.sh quick`。本仓无部署。
+- 远程：`gitserver` = `pulse:/srv/git/pulseagent-mcp-server.git`（**存量生产真源**）。
+- 发版（**仅存量生产沿用**）：`scl ship`（旧门禁链）。新功能按 `~/AGENTS.md`「交付原则」直接交付。本仓无部署。
 
 （项目职责与架构说明待补充）
 
