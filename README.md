@@ -100,3 +100,7 @@ python -m unittest discover -s tests -v
 Tests use synthetic data and keys, exercise CLI and official MCP stdio transport against a local fixture, and check errors, retries, and credential handling. They do not prove production access or marketing conversion.
 
 MIT licensed.
+
+## License
+
+MIT with an additional No-Claude restriction. See [LICENSE](LICENSE). Versions published before this change remain available under the MIT License.
