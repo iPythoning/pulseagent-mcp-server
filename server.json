@@ -1,0 +1,43 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.ipythoning/pulseagent-mcp-server",
+  "title": "PulseAgent MCP Server",
+  "description": "Manage AI agents, CRM contacts, sales pipelines, and SDR trials from Claude Code, Cursor, or Codex.",
+  "version": "0.1.0",
+  "websiteUrl": "https://pulseagent.io/open-source",
+  "repository": {
+    "url": "https://github.com/iPythoning/pulseagent-mcp-server",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "pulseagent-mcp-server",
+      "version": "0.1.0",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "PULSEAGENT_API_TOKEN",
+          "description": "PulseAgent API JWT token from workspace Settings > API Keys.",
+          "isRequired": true,
+          "isSecret": true
+        },
+        {
+          "name": "PULSEAGENT_API_URL",
+          "description": "Optional PulseAgent API base URL (default https://pulseagent.io/app/api).",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://pulseagent.io/api/ax/mcp"
+    }
+  ]
+}

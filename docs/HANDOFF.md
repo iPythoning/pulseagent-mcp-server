@@ -3,6 +3,12 @@
 > 任何 agent 开始工作前**必读**，结束工作前**必更新**。
 > 本文件是当前任务状态的唯一权威来源；历史决策看 docs/adr/，历史变更看 git log。
 
+## 2026-12-29 · 补齐 Glama 与 Official MCP Registry 清单（Wave 3D）
+
+- 新增根目录 `glama.json`（maintainer `iPythoning`）与 `server.json`（遵循 `2025-12-11/server.schema.json`，`io.github.ipythoning/pulseagent-mcp-server` v0.1.0，PyPI stdio + `https://pulseagent.io/api/ax/mcp` streamable-http）。
+- 验证：`bash deploy/gate.sh quick` PASS；`server.json` / `glama.json` 通过 schema 规则与零 CN/内网泄露校验；`https://pulseagent.io/api/ax/mcp` 实测 HTTP 200。
+- 阻碍与下一步：实测 `https://pypi.org/pypi/pulseagent-mcp-server/json` 当前返回 404（尚未发包至 PyPI），待人工发包并 `git push` 后即可执行 `mcp-publisher publish` 与 Glama 自动索引。
+
 ## 2026-10-19 · 发版改走 scl ship → pulse:/srv/git（GitHub 永久弃用）
 
 - 删 `.github/workflows/pr-check.yml`，改为 `deploy/gate.sh quick|full`（full = gitleaks + xserver python:3.12 `pip install -e .` + import）；`scionlite.gate` / pulse `gate.cmd` 已配。本仓无部署。
