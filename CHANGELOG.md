@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 ## [unreleased]
 
+### <!-- 0 -->🚀 Features
+
+- Provide verified agent clients for saved customer briefs
+
 ### <!-- 10 -->📦 Miscellaneous
 
 - Add Buy Me a Coffee placements
@@ -33,6 +37,8 @@ Co-Authored-By: Claude Opus 4.6 (1M context) <noreply@anthropic.com>
 
 ### <!-- 8 -->🔄 CI/CD
 
+- Use portable Python and isolated secret scanning on Debian
+- Verify CLI and MCP contracts on the shared runner policy
 - 补 PR 门禁（gitleaks + 可安装性检查）
 
 

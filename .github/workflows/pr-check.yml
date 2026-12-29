@@ -1,0 +1,49 @@
+# pr-check.yml — PR 必过机械门
+name: PR Check
+
+on:
+  pull_request:
+
+jobs:
+  secrets-scan:
+    runs-on: ${{ (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && 'ubuntu-latest' || (vars.CI_LITE_RUNNER && fromJSON(vars.CI_LITE_RUNNER) || (vars.CI_RUNNER && fromJSON(vars.CI_RUNNER) || 'ubuntu-latest')) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Locate or install Gitleaks
+        env:
+          GITLEAKS_VERSION: '8.24.3'
+        run: |
+          set -eu
+          if command -v gitleaks >/dev/null 2>&1; then
+            gitleaks version
+            exit 0
+          fi
+          for dir in "$HOME/.local/bin" /opt/gitleaks-* /opt/hostedtoolcache/gitleaks/*; do
+            if [ -x "$dir/gitleaks" ]; then
+              echo "$dir" >> "$GITHUB_PATH"
+              "$dir/gitleaks" version
+              exit 0
+            fi
+          done
+          scan_bin=$(mktemp -d "$RUNNER_TEMP/gitleaks.XXXXXX")
+          curl -fsSL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" | tar -xz -C "$scan_bin" gitleaks
+          echo "$scan_bin" >> "$GITHUB_PATH"
+      - name: Gitleaks scan
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: gitleaks git --log-opts="$BASE_SHA..$HEAD_SHA" --redact --no-banner --exit-code 1 .
+
+  test:
+    runs-on: ${{ (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && 'ubuntu-latest' || (vars.CI_LITE_RUNNER && fromJSON(vars.CI_LITE_RUNNER) || (vars.CI_RUNNER && fromJSON(vars.CI_RUNNER) || 'ubuntu-latest')) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+        with:
+          enable-cache: false
+      - run: |
+          uv venv --python 3.12 .ci-venv
+          uv pip install --python .ci-venv -e .
+      - name: CLI and MCP contract tests
+        run: .ci-venv/bin/python -m unittest discover -s tests -v

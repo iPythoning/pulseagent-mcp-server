@@ -26,6 +26,8 @@
 ## 验证命令（共同基线）
 
 - `bash deploy/gate.sh quick`（秒级）/ `bash deploy/gate.sh full`（发版门禁，需已提交）
+- 安装：`python -m pip install -e .`
+- CLI/MCP 定向验证（与 PR 门禁一致）：`python -m unittest discover -s tests -v`
 
 如命令变更，必须同步更新本节——这是所有 agent 的共同基线。
 

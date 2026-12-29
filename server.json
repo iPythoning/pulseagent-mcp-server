@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.ipythoning/pulseagent-mcp-server",
   "title": "PulseAgent MCP Server",
-  "description": "Manage AI agents, CRM contacts, sales pipelines, and SDR trials from Claude Code, Cursor, or Codex.",
-  "version": "0.1.0",
+  "description": "Source-linked customer briefs from PulseAgent CRM and saved research (CLI, MCP, Agent Skill).",
+  "version": "0.2.0",
   "websiteUrl": "https://pulseagent.io/open-source",
   "repository": {
     "url": "https://github.com/iPythoning/pulseagent-mcp-server",
@@ -13,15 +13,15 @@
     {
       "registryType": "pypi",
       "identifier": "pulseagent-mcp-server",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "runtimeHint": "uvx",
       "transport": {
         "type": "stdio"
       },
       "environmentVariables": [
         {
-          "name": "PULSEAGENT_API_TOKEN",
-          "description": "PulseAgent API JWT token from workspace Settings > API Keys.",
+          "name": "PULSEAGENT_API_KEY",
+          "description": "PulseAgent Enterprise service API key (pa_live_...), injected at runtime by your credential manager.",
           "isRequired": true,
           "isSecret": true
         },
